@@ -2,6 +2,8 @@
 
 # 依存パッケージ（サイズが巨大なので必ず除外します）
 node_modules/
+.netlify/
+netlify-dist/
 
 # ログファイル
 npm-debug.log*
