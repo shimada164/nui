@@ -122,6 +122,10 @@
         #fab a { min-height: 44px; display: flex; align-items: center; justify-content: center; }
         #fab.pointer-events-none { visibility: hidden; }
         #testimonials img { cursor: zoom-in; }
+        #testimonials-more.expanded { max-height: none; }
+        #testimonials .testimonial-card[hidden], #testimonials-toggle-btn[hidden] { display: none !important; }
+        .testimonial-source img { max-height: 115px; object-fit: contain; background-color: #f6f8fa; }
+        .testimonial-filter[aria-pressed="true"] { background: #39699b; color: white; border-color: #39699b; }
         .tool-panel select, .tool-panel input[type="number"] {
             width: 100%; padding: 12px; border: 1px solid #9fb1c2; border-radius: 8px;
             background: white; color: #34495e; font: inherit;
@@ -849,26 +853,53 @@
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
                     <h2 class="section-title text-3xl md:text-4xl">お客様の声</h2>
-                    <p class="text-sm mt-3 text-gray-600">画像をタップすると拡大して読めます。</p>
+                    <p class="text-sm mt-3 text-gray-600">お客様からいただいたご感想の抜粋や変化の記録をご紹介します。</p>
+                    <p class="text-xs mt-2 text-gray-500">ご感想は個人の体験であり、変化には個人差があります。</p>
+                    <div class="flex flex-wrap justify-center gap-2 mt-6" role="group" aria-label="目的別に絞り込む">
+                        <button type="button" class="testimonial-filter rounded-full border px-4 py-2 text-sm font-bold" data-filter="all" aria-pressed="true">すべて</button>
+                        <button type="button" class="testimonial-filter rounded-full border px-4 py-2 text-sm font-bold" data-filter="movement" aria-pressed="false">身体の動き・機能</button>
+                        <button type="button" class="testimonial-filter rounded-full border px-4 py-2 text-sm font-bold" data-filter="shape" aria-pressed="false">体力・ボディライン</button>
+                        <button type="button" class="testimonial-filter rounded-full border px-4 py-2 text-sm font-bold" data-filter="support" aria-pressed="false">指導・継続</button>
+                    </div>
+                    <p id="testimonial-count" class="text-sm text-gray-600 mt-3" role="status">11件</p>
                 </div>
                 
                 <div class="max-w-6xl mx-auto">
                     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-8 fade-in">
-                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 p-2">
-                            <img src="image/153195_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                        <div data-categories="movement" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                            <p class="text-xs font-bold mb-2" style="color:#39699b;">身体の動き・機能</p>
+                            <h3 class="font-bold mb-3">日常生活で必要となる体をしっかり作る</h3>
+                            <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">「生きていく上で、日常生活で必要となる体をしっかり作る」的な… 見た目より機能を大事にする体づくりのために受けてます！</blockquote>
+                            <div class="testimonial-source mt-auto">
+                                <img src="image/153195_0.jpg" alt="日常生活で必要となる体をしっかり作るの元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            </div>
                         </div>
-                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 p-2">
-                            <img src="image/153196_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                        <div data-categories="movement support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                            <p class="text-xs font-bold mb-2" style="color:#39699b;">身体の動き・機能／指導・継続</p>
+                            <h3 class="font-bold mb-3">自分にあったトレーニング</h3>
+                            <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">ぬいぬいさんのトレーニングを受けている理由は、自分の体の特性やクセを知れるからです！その上で正しい動かし方を教えてもらうことで、自分にあったトレーニングができてると思ってます。<br><br>トレーニング前に毎回体を見てもらえたり、他の筋肉と連動してるお話も毎回ためになってて楽しみにしてるポイントです！</blockquote>
+                            <div class="testimonial-source mt-auto">
+                                <img src="image/153196_0.jpg" alt="自分にあったトレーニングの元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            </div>
                         </div>
-                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 p-2">
-                            <img src="image/153197_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                        <div data-categories="movement shape support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                            <p class="text-xs font-bold mb-2" style="color:#39699b;">身体の動き・機能／体力・ボディライン／指導・継続</p>
+                            <h3 class="font-bold mb-3">体力やスタイル、バランスの変化</h3>
+                            <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">効果を感じる！以前より体力や少しだけど筋肉がついた、スタイルがよくなった、バランスが整った<br>・自身の目的、体調に最適なプランを考えてれる<br>・素人にもわかりやすい説明<br>・褒め上手でモチベが続く<br>・ぬいぬいさんとのおしゃべりが楽しい 😋</blockquote>
+                            <div class="testimonial-source mt-auto">
+                                <img src="image/153197_0.jpg" alt="体力やスタイル、バランスの変化の元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            </div>
                         </div>
                     </div>
 
-                    <div id="testimonials-more" class="collapsible-content">
+                    <div id="testimonials-more" class="collapsible-content" inert>
                         
                         <div id="testimonials-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 flex flex-col">
+                            <div data-categories="movement shape" class="testimonial-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-200 flex flex-col">
+                                <div class="pt-5 px-5">
+                                    <p class="text-xs font-bold mb-2" style="color:#39699b;">身体の動き・機能／体力・ボディライン</p>
+                                    <h3 class="font-bold">身体の変化の記録（Before / After）</h3>
+                                </div>
                                 <div class="p-4 bg-gray-50">
                                     <img src="image/customer1.jpg" alt="お客様の変化 Before" class="rounded-lg shadow-md w-full mb-4" loading="lazy" width="300" height="200">
                                     <img 
@@ -890,33 +921,68 @@
                                 </div>
                             </div>
                             
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149931_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="shape support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">体力・ボディライン／指導・継続</p>
+                                <h3 class="font-bold mb-3">体重の変化に驚き</h3>
+                                <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">まさかここまでとは…！！とびっくりです。<br>引き続きトレーニングよろしくお願いします！！</blockquote>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149931_0.jpg" alt="体重の変化に驚きの元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149932_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="shape" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">体力・ボディライン</p>
+                                <h3 class="font-bold mb-3">体重・体脂肪率についてのご報告</h3>
+                                <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">体脂肪率30%未満をちょこちょこ達成するようになってから、いい感じに体重も減ってます😳</blockquote>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149932_0.jpg" alt="体重・体脂肪率についてのご報告の元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149933_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="shape support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">体力・ボディライン／指導・継続</p>
+                                <h3 class="font-bold mb-3">健康診断の結果についてのご報告</h3>
+                                <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">健康診断の結果出ました！<br>去年66kg→今年59kgでした👏 ウエストも5cmマイナスでした✌<br><br>ぬいさんの時からめきめき体重などなど落ちていった印象なので、引き続きよろしくお願いします🙇</blockquote>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149933_0.jpg" alt="健康診断の結果についてのご報告の元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149927_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="shape" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">体力・ボディライン</p>
+                                <h3 class="font-bold mb-3">身体の変化の記録</h3>
+                                <p class="text-sm leading-relaxed mb-5 text-gray-700">2022/1/28 → 2022/08/1 → 2023/03/23<br>体重 59.5kg → 54.5kg → 52.7kg<br>体脂肪率 34.3% → 27.4% → 26.6%<br>筋肉量 21.2kg → 21.5kg → 20.9kg<br>内臓脂肪レベル 9 → 5 → 4</p>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149927_0.jpg" alt="身体の変化の記録の元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149928_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">指導・継続</p>
+                                <h3 class="font-bold mb-3">できなかったことが少しずつできるように</h3>
+                                <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">親身になって話を聞いてくださいますし、担当さんがとてもいい方で毎回楽しくトレーニングをさせていただいてます。<br><br>出来なかったことが少しずつできるようになりとても嬉しかったです！担当さんのおかげでジムを楽しむことができました！ありがとうございました！！</blockquote>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149928_0.jpg" alt="できなかったことが少しずつできるようにの元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149929_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">指導・継続</p>
+                                <h3 class="font-bold mb-3">初めてのジムでも楽しくトレーニング</h3>
+                                <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">初ジムで何も分からないところからのスタートでしたが、オタク談義はもちろんのこと、こちらの状態など丁寧に確認してもらいながら毎回楽しくトレーニング出来ました！</blockquote>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149929_0.jpg" alt="初めてのジムでも楽しくトレーニングの元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
-                            <div class="bg-white rounded-2xl shadow-lg fade-in overflow-hidden border border-gray-200 p-2">
-                                <img src="image/149930_0.jpg" alt="お客様の声" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                            <div data-categories="support" class="testimonial-card bg-white rounded-2xl shadow-lg border border-gray-200 p-5 flex flex-col">
+                                <p class="text-xs font-bold mb-2" style="color:#39699b;">指導・継続</p>
+                                <h3 class="font-bold mb-3">運動するのがちょっと楽しくなった</h3>
+                                <blockquote class="text-sm leading-relaxed mb-5 text-gray-700">初ジムで何もわからないところからのスタートでしたが、趣味の話をしながら、楽しくトレーニングできました。<br>運動するのがちょっと楽しくなって、ストレッチとか筋トレとか続けてます！</blockquote>
+                                <div class="testimonial-source mt-auto">
+                                    <img src="image/149930_0.jpg" alt="運動するのがちょっと楽しくなったの元の画像" class="w-full h-auto rounded-xl" loading="lazy" width="400" height="600">
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Toggle Button Moved Here -->
                     <div class="text-center mt-8 fade-in">
-                        <button id="testimonials-toggle-btn" class="border-2 rounded-full py-2 px-6 transition-all duration-300" style="border-color: #6B9BD1; color: #6B9BD1;">続きを読む</button>
+                        <button id="testimonials-toggle-btn" type="button" aria-controls="testimonials-more" aria-expanded="false" class="border-2 rounded-full py-2 px-6 transition-all duration-300" style="border-color: #6B9BD1; color: #6B9BD1;">続きを読む</button>
                     </div>
                 </div>
             </div>
@@ -1292,7 +1358,11 @@
             if(testimonialsToggleBtn && testimonialsMore) {
                  testimonialsToggleBtn.addEventListener('click', () => {
                     testimonialsMore.classList.toggle('expanded');
-                    testimonialsToggleBtn.textContent = testimonialsMore.classList.contains('expanded') ? '閉じる' : '続きを読む';
+                    const expanded = testimonialsMore.classList.contains('expanded');
+                    testimonialsMore.inert = !expanded;
+                    testimonialsToggleBtn.setAttribute('aria-expanded', String(expanded));
+                    testimonialsToggleBtn.textContent = expanded ? '閉じる' : '続きを読む';
+                    updateTestimonialCount();
                 });
             }
 
@@ -1472,7 +1542,34 @@
             }
         });
 
-        const gallery = Array.from(document.querySelectorAll('#testimonials img'));
+        const testimonialCards = Array.from(document.querySelectorAll('#testimonials .testimonial-card'));
+        const testimonialFilters = Array.from(document.querySelectorAll('.testimonial-filter'));
+        const testimonialMore = document.getElementById('testimonials-more');
+        const testimonialToggle = document.getElementById('testimonials-toggle-btn');
+        function updateTestimonialCount() {
+            const visible = testimonialCards.filter(card => !card.hidden);
+            const shown = visible.filter(card => !card.closest('[inert]'));
+            document.getElementById('testimonial-count').textContent = visible.length + '件中 ' + shown.length + '件表示';
+        }
+        updateTestimonialCount();
+        testimonialFilters.forEach(filter => {
+            filter.addEventListener('click', () => {
+                const category = filter.dataset.filter;
+                const showAll = category === 'all';
+                testimonialFilters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+                testimonialCards.forEach(card => {
+                    card.hidden = !showAll && !card.dataset.categories.split(' ').includes(category);
+                });
+                testimonialMore.classList.toggle('expanded', !showAll);
+                testimonialMore.inert = showAll;
+                testimonialToggle.hidden = !showAll;
+                testimonialToggle.setAttribute('aria-expanded', String(!showAll));
+                testimonialToggle.textContent = showAll ? '続きを読む' : '閉じる';
+                updateTestimonialCount();
+            });
+        });
+        const allGalleryImages = Array.from(document.querySelectorAll('#testimonials img'));
+        let gallery = [];
         const dialog = document.getElementById('testimonial-dialog');
         const largeImage = document.getElementById('testimonial-large');
         let galleryIndex = 0;
@@ -1482,15 +1579,22 @@
             largeImage.alt = gallery[galleryIndex].alt;
             document.getElementById('testimonial-position').textContent = (galleryIndex + 1) + ' / ' + gallery.length;
         }
-        gallery.forEach((image, index) => {
+        allGalleryImages.forEach(image => {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'block w-full';
             button.setAttribute('aria-label', image.alt + 'を拡大');
             image.before(button);
             button.append(image);
+            if (image.closest('.testimonial-source')) {
+                const caption = document.createElement('span');
+                caption.className = 'block mt-2 text-xs font-bold underline text-gray-600';
+                caption.textContent = '元の画像を見る';
+                button.append(caption);
+            }
             button.addEventListener('click', () => {
-                showImage(index);
+                gallery = allGalleryImages.filter(item => !item.closest('[hidden], [inert]'));
+                showImage(gallery.indexOf(image));
                 dialog.showModal();
             });
         });
