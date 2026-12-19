@@ -1,0 +1,25 @@
+# --- 必須の除外設定 ---
+
+# 依存パッケージ（サイズが巨大なので必ず除外します）
+node_modules/
+
+# ログファイル
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OSが自動生成する不要なファイル
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# エディタの設定ファイル（VSCodeなど）
+.vscode/
+
+# --- 状況に応じて除外するもの ---
+
+# ビルドで生成されたCSSファイル
+# ※ 手動でサーバーにアップロードする場合は、Gitに含める（除外しない）ことを推奨します。
+# ※ GitHub Actionsなどで自動ビルドする場合は、以下のコメント(#)を外して除外してください。
+# style.css
