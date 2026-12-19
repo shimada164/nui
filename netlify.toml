@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = "node netlify-build.mjs && node ./node_modules/tailwindcss/lib/cli.js -i ./input.css -o ./netlify-dist/style.css"
+  publish = "netlify-dist"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
