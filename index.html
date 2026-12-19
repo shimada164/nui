@@ -3,10 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NUI Personal Training | 出張型パーソナルトレーニング</title>
-    <meta name="description" content="NUI Personal Trainingは出張型パーソナルトレーニング・整体サービスです。東京・千葉・埼玉エリア対応。加圧トレーニングやオーダーメイドプログラムで健康的な美しさをサポートします。">
+    <title>出張パーソナルトレーニング・整体・加圧トレーニング｜NUI Personal Training</title>
+    <meta name="description" content="ご自宅やお近くのレンタルジムで受けられる出張パーソナルトレーニング。整体・コンディショニング・加圧トレーニングを組み合わせ、一人ひとりに合った身体づくりをサポートします。東京・神奈川・埼玉・千葉エリアに対応。">
     
     <link href="./style.css" rel="stylesheet">
+    <link rel="canonical" href="https://nuinui.monster/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:site_name" content="NUI Personal Training">
+    <meta property="og:title" content="出張パーソナルトレーニング・整体・加圧トレーニング｜NUI Personal Training">
+    <meta property="og:description" content="ご自宅やお近くのレンタルジムで、一人ひとりに合った身体づくりを。初回体験60分 3,300円〜。">
+    <meta property="og:url" content="https://nuinui.monster/">
+    <meta property="og:image" content="https://nuinui.monster/image/top.jpg">
+    <meta property="og:image:alt" content="NUI Personal Trainingのトレーニング風景">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "出張パーソナルトレーニング・整体・加圧トレーニング",
+      "url": "https://nuinui.monster/",
+      "areaServed": ["東京都", "神奈川県", "埼玉県", "千葉県"],
+      "provider": {
+        "@type": "Organization",
+        "name": "NUI Personal Training",
+        "url": "https://nuinui.monster/",
+        "sameAs": ["https://www.instagram.com/nunui_training/"]
+      }
+    }
+    </script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,6 +113,34 @@
         .faq-item.active .faq-answer {
             max-height: 500px;
             padding-top: 1rem;
+        }
+
+        section[id], #trial, #reservation, #menu-guide, #price-calculator {
+            scroll-margin-top: 90px;
+        }
+        #home { height: auto; min-height: 100svh; padding: 92px 0 40px; }
+        #fab a { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+        #fab.pointer-events-none { visibility: hidden; }
+        #testimonials img { cursor: zoom-in; }
+        .tool-panel select, .tool-panel input[type="number"] {
+            width: 100%; padding: 12px; border: 1px solid #9fb1c2; border-radius: 8px;
+            background: white; color: #34495e; font: inherit;
+        }
+        .tool-panel :focus-visible, .faq-question:focus-visible, .accordion-trigger:focus-visible {
+            outline: 3px solid #397ab4; outline-offset: 3px;
+        }
+        #testimonial-dialog { border: 0; border-radius: 12px; max-width: 94vw; max-height: 94vh; padding: 12px; }
+        #testimonial-dialog::backdrop { background: rgba(0,0,0,.7); }
+        #testimonial-dialog img { max-width: 85vw; max-height: 78vh; object-fit: contain; margin: auto; }
+        @media (max-width: 767px) {
+            #home .grid { gap: 24px; }
+            #fab { bottom: 0; left: 0; right: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+            body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+            body.overflow-hidden #fab { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto !important; }
+            .fade-in { opacity: 1; transform: none; transition: none; }
         }
         .faq-item.active .faq-arrow {
             transform: rotate(180deg);
@@ -194,15 +247,16 @@
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#home" class="font-montserrat text-xl font-bold" style="color: #6B9BD1;">NUI Personal Training</a>
             <!-- Desktop Nav -->
-            <nav class="hidden md:flex items-center space-x-8">
+            <nav class="hidden lg:flex items-center space-x-6">
                 <a href="#reasons" class="text-gray-600 hover:text-[#6B9BD1] font-medium nav-link">コンセプト</a>
                 <a href="#trainer" class="text-gray-600 hover:text-[#6B9BD1] font-medium nav-link">トレーナー紹介</a>
+                <a href="#services" class="text-gray-600 hover:text-[#6B9BD1] font-medium nav-link">料金</a>
                 <a href="#testimonials" class="text-gray-600 hover:text-[#6B9BD1] font-medium nav-link">お客様の声</a>
                 <a href="#faq" class="text-gray-600 hover:text-[#6B9BD1] font-medium nav-link">よくある質問</a>
                 <a href="#contact" class="btn-mint text-white font-bold py-2 px-6 rounded-full transition-all duration-300 hover:scale-105 nav-link">無料相談・予約</a>
             </nav>
             <!-- Mobile Nav Button -->
-            <div class="md:hidden">
+            <div class="lg:hidden">
                 <button id="mobile-menu-button" class="z-50 relative focus:outline-none" style="color: #6B9BD1;" aria-label="メニューを開く">
                     <svg id="menu-open-icon" class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                     <svg id="menu-close-icon" class="w-8 h-8 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -212,7 +266,7 @@
     </header>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-full bg-white z-40 md:hidden">
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-full bg-white z-40 lg:hidden">
         <div class="flex flex-col items-center justify-center h-full space-y-8 pt-16">
             <a href="#reasons" class="text-2xl text-gray-700 hover:text-[#6B9BD1] mobile-nav-link nav-link">コンセプト</a>
             <a href="#trainer" class="text-2xl text-gray-700 hover:text-[#6B9BD1] mobile-nav-link nav-link">トレーナー紹介</a>
@@ -232,11 +286,11 @@
                     <div class="fade-in order-first md:order-last">
                         <div class="relative rounded-2xl shadow-xl overflow-hidden aspect-[4/3] md:aspect-square">
                             <img 
-                                src="image/top.jpg" 
+                                src="image/top-optimized.webp"
                                 alt="トレーニング風景" 
                                 class="w-full h-full object-cover" 
-                                width="600" 
-                                height="600"
+                                width="1200"
+                                height="808"
                                 fetchpriority="high"
                             >
                             <div class="absolute inset-0 bg-gradient-to-t from-[#6B9BD1] to-transparent opacity-30"></div>
@@ -252,8 +306,10 @@
                             無理なく、自然と、美しく変わる自分へ。<br>
 							人生ずっと楽しめる身体に。
                         </h1>
+                        <p class="text-sm mb-2 leading-relaxed">ご自宅やお近くのレンタルジムで受けられる<br class="hidden sm:inline">出張パーソナルトレーニング・整体・加圧トレーニング</p>
+                        <p class="font-bold mb-4" style="color:#39699b;">初回体験 60分 3,300円〜</p>
                         <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
-                            <a href="#contact" class="btn-mint text-white font-bold py-3 px-8 rounded-full transition-all duration-300 hover:scale-105 w-full sm:w-auto">今すぐ予約する</a>
+                            <a href="#trial" class="btn-mint text-white font-bold py-3 px-8 rounded-full transition-all duration-300 hover:scale-105 w-full sm:w-auto">体験セッションを見る</a>
                             <a href="#services" class="bg-transparent border-2 text-gray-700 font-bold py-3 px-8 rounded-full hover:bg-gray-700 hover:text-white transition-colors duration-300 w-full sm:w-auto" style="border-color: #6B9BD1; color: #6B9BD1;">サービス・料金を確認する</a>
                         </div>
                     </div>
@@ -412,13 +468,13 @@
                         <!-- Image -->
                         <div class="md:col-span-1 max-w-[70%] mx-auto md:max-w-full">
                             <img 
-                                src="image/profile.webp"
-                                alt="Trainer Nuinui" 
+                                src="image/profile-optimized.webp"
+                                alt="NUI Personal Training 代表 ぬいぬい"
                                 class="rounded-2xl shadow-xl w-full" 
                                 loading="lazy" 
-                                width="1376"
-                                height="1840"
-                                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1577221084712-45b044c7010a?q=80&w=1948&auto=format&fit=crop';"
+                                width="1000"
+                                height="1337"
+                                onerror="this.onerror=null;this.src='image/profile.webp';"
                             >
                         </div>
                         <!-- Details -->
@@ -525,7 +581,11 @@
                 <!-- Pricing Section -->
                 <div class="max-w-5xl mx-auto">
                     <!-- Basic Menu -->
-                    <h3 class="text-2xl font-bold text-center text-[#6B9BD1] mb-4 fade-in">基本メニュー</h3>
+                    <h3 id="pricing" class="text-2xl font-bold text-center text-[#6B9BD1] mb-4 fade-in">基本メニュー</h3>
+                    <div class="flex flex-wrap justify-center gap-3 mb-6">
+                        <a href="#menu-guide" class="border rounded-full px-5 py-2 text-sm font-bold" style="color:#39699b;">メニュー選びに迷ったら</a>
+                        <a href="#price-calculator" class="border rounded-full px-5 py-2 text-sm font-bold" style="color:#39699b;">料金をシミュレーション</a>
+                    </div>
                     <p class="text-gray-600 text-sm leading-relaxed mb-8 fade-in">
                         トレーニングで終わりではなく、脳神経から身体の感覚を変えていくことで、日常の動きや姿勢の変化につながるメニューです。<br>
                         トレーニング、整体・コンディショニング、その日の状態に合わせた組み合わせから選べます。整体のみのご利用も可能です。
@@ -646,7 +706,7 @@
                     </div>
 
                     <div class="space-y-6 mb-12">
-                        <div class="border rounded-2xl p-6 shadow-md fade-in">
+                        <div id="trial" class="border rounded-2xl p-6 shadow-md fade-in">
                             <div class="flex flex-col sm:flex-row justify-between items-start mb-4">
                                 <h4 class="text-xl font-bold text-[#6B9BD1] mb-2 sm:mb-0 flex items-center"><span class="mr-2 text-2xl">🌿</span>体験セッション<br> (60分・初回限定)</h4>
                                 <!-- Price varies, shown below -->
@@ -670,6 +730,7 @@
                                 <p>・交通費・レンタルジム代は別途かかります</p>
                             </div>
                             <p class="text-sm text-gray-600 mt-4">新規のお客様は、<strong>月3名様限定</strong>で受付しております。<br>ひとりひとりのお身体としっかり向き合うため、ご理解いただけますと幸いです。🌸</p>
+                            <a href="#reservation" class="btn-mint inline-block rounded-full px-6 py-3 mt-5 font-bold text-gray-800">予約カレンダーを確認する</a>
                         </div>
 
                         <div class="border rounded-2xl p-6 shadow-md fade-in">
@@ -689,6 +750,73 @@
                         <p>※月に数回ご利用の方は、月初にまとめてのお支払いも可能です。</p>
                     </div>
                 </div>
+
+                    <div class="tool-panel max-w-5xl mx-auto mt-16 grid md:grid-cols-2 gap-6">
+                        <section id="menu-guide" class="bg-white border rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-3" style="color:#39699b;">あなたに合ったメニュー選び</h3>
+                            <p class="text-sm mb-5">目的からおすすめの組み合わせを探してみましょう。</p>
+                            <form id="guide-form" class="space-y-4">
+                                <label for="guide-goal" class="block font-bold text-sm">今、一番気になっていること</label>
+                                <select id="guide-goal" required>
+                                    <option value="">選択してください</option>
+                                    <option value="balance">姿勢・身体の動き</option>
+                                    <option value="slim">引き締め・ボディライン</option>
+                                    <option value="recovery">疲労・身体の重さ</option>
+                                    <option value="function">運動能力・動きやすさ</option>
+                                    <option value="maintenance">日々のメンテナンス</option>
+                                </select>
+                                <label for="guide-duration" class="block font-bold text-sm">希望の時間</label>
+                                <select id="guide-duration">
+                                    <option value="auto">おすすめに任せる</option>
+                                    <option value="60">60分</option>
+                                    <option value="90">90分</option>
+                                    <option value="120">120分</option>
+                                </select>
+                                <button type="submit" class="btn-mint w-full font-bold text-gray-800 py-3 rounded-full">おすすめを見る</button>
+                            </form>
+                            <div id="guide-result" class="mt-5 bg-teal-50 rounded-xl p-4" hidden aria-live="polite">
+                                <p id="guide-result-name" class="text-lg font-bold"></p>
+                                <p id="guide-result-detail" class="text-sm mt-2"></p>
+                                <p class="text-xs mt-3">当日の内容はカウンセリングをもとに調整します。</p>
+                                <a href="#trial" class="inline-block mt-4 underline font-bold text-sm">体験セッションを見る</a>
+                                <button id="apply-guide" type="button" class="inline-block mt-3 text-sm font-bold underline">料金を試算する</button>
+                            </div>
+                        </section>
+                        <section id="price-calculator" class="bg-white border rounded-2xl p-6 shadow-lg">
+                            <h3 class="text-2xl font-bold mb-3" style="color:#39699b;">料金シミュレーター</h3>
+                            <p class="text-sm mb-5">セッション・交通費・レンタルジム代の目安を確認できます。</p>
+                            <form id="price-form" class="space-y-4">
+                                <label for="price-plan" class="block text-sm font-bold">セッション</label>
+                                <select id="price-plan">
+                                    <option value="90">90分　12,000円</option>
+                                    <option value="60">60分　10,000円</option>
+                                    <option value="120">120分　15,000円</option>
+                                    <option value="trial-day">初回体験 昼　3,300円</option>
+                                    <option value="trial-evening">初回体験 夜　5,000円</option>
+                                    <option value="online">オンライン30分　3,500円（既存のお客様限定）</option>
+                                </select>
+                                <label class="block text-sm"><input id="price-kaatsu" type="checkbox" class="mr-2">加圧オプション ＋1,000円</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label for="price-travel" class="text-sm font-bold">往復交通費（円）<input id="price-travel" type="number" min="0" max="100000" step="1" value="0" inputmode="numeric"></label>
+                                    <label for="price-gym" class="text-sm font-bold">ジム代（円）<input id="price-gym" type="number" min="0" max="100000" step="1" value="0" inputmode="numeric"></label>
+                                </div>
+                                <label for="price-count" class="block text-sm font-bold">月の利用回数</label>
+                                <select id="price-count">
+                                    <option value="1">1回</option><option value="2">2回</option><option value="3">3回</option><option value="4">4回</option><option value="5">5回</option><option value="6">6回</option><option value="7">7回</option><option value="8">8回</option>
+                                </select>
+                                <button type="submit" class="btn-mint w-full font-bold text-gray-800 py-3 rounded-full">料金を計算する</button>
+                            </form>
+                            <div id="price-result" class="mt-5 bg-teal-50 rounded-xl p-4" hidden aria-live="polite">
+                                <dl id="price-breakdown" class="text-sm space-y-1"></dl>
+                                <p class="font-bold mt-3">1回あたり <span id="price-total" class="text-xl"></span></p>
+                                <p class="font-bold mt-1">月額目安 <span id="price-monthly"></span></p>
+                            <p class="text-xs mt-3">出張時の交通費は最低1,000円です。往復1,000円以上の場合は実費を100円単位で切り上げます。正確な金額はご予約確定時にご案内します。</p>
+                                <button type="button" id="copy-estimate" class="block font-bold underline text-sm mt-4">相談内容をコピーする</button>
+                                <span id="copy-status" class="text-xs block mt-1" role="status"></span>
+                                <a href="https://lin.ee/FwmU1q4" class="inline-block mt-2 font-bold text-sm underline">公式LINEで相談する</a>
+                            </div>
+                        </section>
+                    </div>
 
                 <!-- Travel Training Info -->
                 <div class="max-w-5xl mx-auto mt-20 text-left bg-white p-8 rounded-2xl shadow-lg border fade-in">
@@ -721,6 +849,7 @@
             <div class="container mx-auto px-6">
                 <div class="text-center mb-16">
                     <h2 class="section-title text-3xl md:text-4xl">お客様の声</h2>
+                    <p class="text-sm mt-3 text-gray-600">画像をタップすると拡大して読めます。</p>
                 </div>
                 
                 <div class="max-w-6xl mx-auto">
@@ -893,7 +1022,8 @@
                     </div>
                 </div>
                  <!-- SuperSaaS Widget moved here -->
-                 <div class="supersaas-widget-container fade-in max-w-4xl mx-auto">
+                 <div id="reservation" class="supersaas-widget-container fade-in max-w-4xl mx-auto">
+                    <h3 class="text-2xl font-bold mb-6 text-center" style="color:#39699b;">ご予約カレンダー</h3>
                     <script src="https://cdn.supersaas.net/widget.js"></script>
                     <!-- loading="lazy" はiframe内に追加する必要があるが、ウィジェットスクリプト経由のため、このcontainerにIntersectionObserverを適用するのが理想的 -->
                     <script class="supersaas-widget">var supersaas = new SuperSaaS("604109:nuinui","801139:reservation",{"widget_type":"frame","view":"week","domain":"www.supersaas.jp"})</script>
@@ -987,15 +1117,27 @@
                  <a href="#contact" class="hover:text-gray-200">お問い合わせ</a>
             </div>
             <!-- Instagram Icon Removed -->
+            <button type="button" id="share-site" class="border border-white rounded-full font-bold text-sm px-5 py-3">ホームページを共有</button>
+            <p id="share-status" role="status" class="text-sm mt-2"></p>
             <p class="text-sm text-gray-200 mt-6">&copy; NUI Personal Training. All Rights Reserved.</p>
         </div>
     </footer>
 
     <!-- Floating Action Button -->
-    <a href="#contact" id="fab" class="btn-mint fixed bottom-10 right-6 text-white font-bold py-3 px-4 rounded-full shadow-lg transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-40 flex items-center">
-        <span class="text-xs mr-2">予約・相談</span>
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-    </a>
+    <div id="fab" class="bg-white fixed bottom-10 right-6 p-2 md:rounded-full shadow-lg transition-all duration-300 opacity-0 translate-y-4 pointer-events-none z-40 flex items-center gap-2">
+        <a href="https://lin.ee/FwmU1q4" class="flex-1 px-4 rounded-full border font-bold text-sm">LINE無料相談</a>
+        <a href="#reservation" class="flex-1 btn-mint px-4 rounded-full font-bold text-sm text-gray-800">体験を予約する</a>
+    </div>
+
+    <dialog id="testimonial-dialog" aria-label="お客様の声の拡大表示">
+        <div class="flex justify-between items-center gap-4 mb-2">
+            <button type="button" id="testimonial-prev" class="rounded-lg border px-3 py-2">前へ</button>
+            <span id="testimonial-position" class="text-sm" aria-live="polite"></span>
+            <button type="button" id="testimonial-next" class="rounded-lg border px-3 py-2">次へ</button>
+            <button type="button" id="testimonial-close" class="rounded-lg border px-3 py-2" aria-label="拡大表示を閉じる">閉じる</button>
+        </div>
+        <img id="testimonial-large" alt="">
+    </dialog>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -1104,10 +1246,23 @@
                     });
                 }
             });
-             faqItems.forEach(item => {
+             faqItems.forEach((item, index) => {
                 const question = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                question.setAttribute('role', 'button');
+                question.tabIndex = 0;
+                answer.id = 'faq-answer-' + (index + 1);
+                question.setAttribute('aria-controls', answer.id);
+                question.setAttribute('aria-expanded', 'false');
                 question.addEventListener('click', () => {
                     item.classList.toggle('active');
+                    question.setAttribute('aria-expanded', String(item.classList.contains('active')));
+                });
+                question.addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        question.click();
+                    }
                 });
             });
 
@@ -1174,6 +1329,184 @@
             });
 
         });
+    </script>
+    <script>
+        // Track interactions only when the production analytics tag is available.
+        const track = (name, data = {}) => {
+            if (typeof window.gtag === 'function') window.gtag('event', name, data);
+        };
+        document.addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (!link) return;
+            if (link.hostname === 'lin.ee') track('click_line');
+            if (link.hostname === 'www.instagram.com') track('click_instagram');
+            if (link.getAttribute('href') === '#reservation') track('click_reservation');
+        });
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                track(entry.target.id === 'trial' ? 'view_trial' : 'view_pricing');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0 });
+        sectionObserver.observe(document.getElementById('trial'));
+        sectionObserver.observe(document.getElementById('pricing'));
+
+        const recommendations = {
+            balance: { name: 'バランスアップ90', duration: '90', detail: '姿勢・可動域・筋力を総合的に整えたい方に。', kaatsu: true },
+            slim: { name: 'スリムブースト90', duration: '90', detail: '軽い負荷で引き締めを目指したい方に。', kaatsu: true },
+            recovery: { name: 'リカバリー60', duration: '60', detail: '整体・コンディショニング中心で身体を整えたい方に。', kaatsu: false },
+            function: { name: 'ファンクショナルアップ90', duration: '90', detail: '身体のコントロール力や安定性を高めたい方に。', kaatsu: true },
+            maintenance: { name: 'メンテナンスデイ90', duration: '90', detail: '日々のケアや無理のないコンディショニングに。', kaatsu: true }
+        };
+        const prices = { '60': 10000, '90': 12000, '120': 15000, 'trial-day': 3300, 'trial-evening': 5000, online: 3500 };
+        const yen = amount => new Intl.NumberFormat('ja-JP').format(amount) + '円';
+        const guide = document.getElementById('guide-form');
+        const priceForm = document.getElementById('price-form');
+        const pricePlan = document.getElementById('price-plan');
+        const priceKaatsu = document.getElementById('price-kaatsu');
+        const priceTravel = document.getElementById('price-travel');
+        const priceGym = document.getElementById('price-gym');
+        const priceCount = document.getElementById('price-count');
+        let recommendation;
+        let estimateText = '';
+        let guideText = '';
+
+        guide.addEventListener('submit', event => {
+            event.preventDefault();
+            const preset = recommendations[document.getElementById('guide-goal').value];
+            const preferred = document.getElementById('guide-duration').value;
+            const duration = preferred === 'auto' ? preset.duration : preferred;
+            const matchesPreset = duration === preset.duration;
+            recommendation = { duration, kaatsu: preset.kaatsu };
+            const name = matchesPreset ? preset.name : duration + '分セッション';
+            const detail = preset.detail + (matchesPreset ? '' : ' ご希望の時間に合わせて内容をご相談ください。');
+            document.getElementById('guide-result-name').textContent = name + '　' + yen(prices[duration]);
+            document.getElementById('guide-result-detail').textContent = detail + (preset.kaatsu ? ' 加圧を組み合わせる場合は＋1,000円です。' : '');
+            document.getElementById('guide-result').hidden = false;
+            guideText = name + 'を希望（' + detail + '）';
+            track('complete_diagnosis');
+        });
+        guide.addEventListener('change', () => {
+            document.getElementById('guide-result').hidden = true;
+            guideText = '';
+            recommendation = null;
+        });
+        document.getElementById('apply-guide').addEventListener('click', () => {
+            if (!recommendation) return;
+            pricePlan.value = recommendation.duration;
+            updatePriceOptions();
+            priceKaatsu.checked = recommendation.kaatsu;
+            priceForm.requestSubmit();
+            document.getElementById('price-calculator').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        function updatePriceOptions() {
+            const online = pricePlan.value === 'online';
+            const trial = pricePlan.value.startsWith('trial');
+            priceKaatsu.disabled = priceTravel.disabled = priceGym.disabled = online;
+            if (online) priceKaatsu.checked = false;
+            priceCount.disabled = trial;
+            if (trial) priceCount.value = '1';
+            document.getElementById('price-result').hidden = true;
+        }
+        pricePlan.addEventListener('change', updatePriceOptions);
+        priceForm.addEventListener('input', () => {
+            document.getElementById('price-result').hidden = true;
+        });
+        priceForm.addEventListener('submit', event => {
+            event.preventDefault();
+            const plan = pricePlan.value;
+            const online = plan === 'online';
+            const base = prices[plan];
+            const kaatsu = !online && priceKaatsu.checked ? 1000 : 0;
+            const travel = online ? 0 : Math.max(1000, Math.ceil(Number(priceTravel.value || 0) / 100) * 100);
+            const gym = online ? 0 : Number(priceGym.value || 0);
+            const count = Number(priceCount.value);
+            const total = base + kaatsu + travel + gym;
+            const details = [['セッション料金', base], ['加圧オプション', kaatsu], ['交通費', travel], ['レンタルジム代', gym]];
+            const breakdown = document.getElementById('price-breakdown');
+            breakdown.replaceChildren();
+            for (const [label, amount] of details) {
+                const row = document.createElement('div');
+                row.className = 'flex justify-between gap-2';
+                const term = document.createElement('dt');
+                term.textContent = label;
+                const value = document.createElement('dd');
+                value.textContent = yen(amount);
+                row.append(term, value);
+                breakdown.append(row);
+            }
+            document.getElementById('price-total').textContent = yen(total);
+            document.getElementById('price-monthly').textContent = yen(total * count);
+            document.getElementById('price-result').hidden = false;
+            document.getElementById('copy-status').textContent = '';
+            const selectedGuide = recommendation && recommendation.duration === plan ? guideText : '';
+            estimateText = ['セッションについて相談したいです。', selectedGuide, pricePlan.selectedOptions[0].textContent,
+                ...details.map(([label, amount]) => label + '：' + yen(amount)),
+                '1回あたり：' + yen(total), '月' + count + '回の目安：' + yen(total * count)].filter(Boolean).join('\n');
+            track('calculate_price');
+        });
+        async function copyText(text, status) {
+            try {
+                await navigator.clipboard.writeText(text);
+                status.textContent = 'コピーしました。';
+            } catch {
+                status.textContent = 'コピーできない場合は、次の内容を選択してコピーしてください。';
+                const field = document.createElement('textarea');
+                field.value = text;
+                field.readOnly = true;
+                field.className = 'w-full border rounded-lg p-2 mt-2';
+                status.append(field);
+                field.select();
+            }
+        }
+        document.getElementById('copy-estimate').addEventListener('click', () => copyText(estimateText, document.getElementById('copy-status')));
+        document.getElementById('share-site').addEventListener('click', async () => {
+            const url = 'https://nuinui.monster/';
+            if (navigator.share) {
+                try { await navigator.share({ title: 'NUI Personal Training', url }); }
+                catch (error) { if (error.name !== 'AbortError') await copyText(url, document.getElementById('share-status')); }
+            } else {
+                await copyText(url, document.getElementById('share-status'));
+            }
+        });
+
+        const gallery = Array.from(document.querySelectorAll('#testimonials img'));
+        const dialog = document.getElementById('testimonial-dialog');
+        const largeImage = document.getElementById('testimonial-large');
+        let galleryIndex = 0;
+        function showImage(index) {
+            galleryIndex = (index + gallery.length) % gallery.length;
+            largeImage.src = gallery[galleryIndex].src;
+            largeImage.alt = gallery[galleryIndex].alt;
+            document.getElementById('testimonial-position').textContent = (galleryIndex + 1) + ' / ' + gallery.length;
+        }
+        gallery.forEach((image, index) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'block w-full';
+            button.setAttribute('aria-label', image.alt + 'を拡大');
+            image.before(button);
+            button.append(image);
+            button.addEventListener('click', () => {
+                showImage(index);
+                dialog.showModal();
+            });
+        });
+        document.getElementById('testimonial-prev').addEventListener('click', () => showImage(galleryIndex - 1));
+        document.getElementById('testimonial-next').addEventListener('click', () => showImage(galleryIndex + 1));
+        document.getElementById('testimonial-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('keydown', event => {
+            if (event.key === 'ArrowLeft') showImage(galleryIndex - 1);
+            if (event.key === 'ArrowRight') showImage(galleryIndex + 1);
+        });
+        let swipeStart;
+        largeImage.addEventListener('touchstart', event => { swipeStart = event.changedTouches[0].clientX; }, { passive: true });
+        largeImage.addEventListener('touchend', event => {
+            const distance = event.changedTouches[0].clientX - swipeStart;
+            if (Math.abs(distance) > 45) showImage(galleryIndex + (distance > 0 ? -1 : 1));
+        }, { passive: true });
     </script>
 </body>
 </html>

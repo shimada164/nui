@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>予約リクエストを送信しました</title>
+    <meta name="robots" content="noindex, follow">
     
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -61,5 +62,8 @@
 
     </div>
 
+    <script>
+        if (typeof window.gtag === 'function') window.gtag('event', 'reservation_request_page_view');
+    </script>
 </body>
 </html>
