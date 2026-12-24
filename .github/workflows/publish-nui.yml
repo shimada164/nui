@@ -1,0 +1,74 @@
+name: Publish NUI to GitHub Pages
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+  schedule:
+    - cron: '0,10,25 15 31 12 *'
+
+permissions:
+  contents: read
+concurrency:
+  group: nui-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      revision: ${{ steps.release.outputs.revision }}
+    steps:
+      - id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APPROVED: 6550cc97fd535cada0a58e1290e4fed4ce96bf12
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/master ]] || exit 1
+          if [[ "$GITHUB_EVENT_NAME" == schedule && $(date -u +%F) != 2026-12-31 ]]; then
+            exit 0
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule || "$GITHUB_EVENT_NAME" == workflow_dispatch ]] &&
+             [[ $(date -u +%s) -ge $(date -u -d '2026-12-31 15:00:00' +%s) ]]; then
+            pr=$(gh pr view 2 --json state,headRefOid,baseRefName,mergeCommit)
+            jq -e --arg sha "$APPROVED" '.headRefOid == $sha and .baseRefName == "master"' <<< "$pr"
+            if [[ $(jq -r .state <<< "$pr") == OPEN ]]; then
+              gh pr merge 2 --merge --match-head-commit "$APPROVED"
+            fi
+            gh pr view 2 --json state --jq '.state' | grep -qx MERGED
+          fi
+          echo "revision=$(gh api repos/$GH_REPO/commits/master --jq .sha)" >> "$GITHUB_OUTPUT"
+
+  publish:
+    needs: prepare
+    if: needs.prepare.outputs.revision != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - run: |
+          mkdir public
+          cp index.html reservation_complete.html style.css CNAME public/
+          cp -R image public/
+          if grep -q 'image/profile.webp' index.html; then
+            test -s public/image/profile.webp
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
